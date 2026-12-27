@@ -5,11 +5,43 @@
 <meta name="theme-color" content="#10172b"><meta name="description" content="Explore careers and discover education pathways with CareerKhoj.">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <title>CareerKhoj — Explore your future</title>
-<style>
+
+ <style> category-dashboard{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:14px;
+ margin:18px 0 28px;
+}
+.category-tile{
+ cursor:pointer;
+ border:1px solid var(--line);
+ background:linear-gradient(145deg,#17213a,#10182b);
+ border-radius:18px;
+ padding:18px;
+ color:var(--text);
+ text-align:left;
+ transition:.2s;
+}
+.category-tile:hover{
+ transform:translateY(-3px);
+ border-color:#819cff;
+}
+.category-icon{font-size:30px}
+.category-tile h3{margin:10px 0 3px}
+.category-tile p{margin:0;color:var(--muted);font-size:13px}
+.category-count{color:var(--cyan);font-size:12px;margin-top:12px}
+@media(max-width:850px){
+ .category-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .category-dashboard{gap:9px}
+ .category-tile{padding:13px}
+ }
+ <style>
 :root{--bg:#0b1020;--panel:#121a30;--panel2:#18233e;--line:#263452;--text:#f4f7ff;--muted:#a8b4cc;--blue:#7c9cff;--cyan:#6ee7f9;--purple:#b59cff;--green:#76e0b0;--shadow:0 18px 50px #0005}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#23346a 0,transparent 38%),radial-gradient(ellipse at 90% 10%,#34235e 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:34px}.brand{display:flex;gap:11px;align-items:center;font-weight:800;font-size:21px;letter-spacing:-.5px}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 8px 24px #748cff55;font-size:22px}.top-actions{display:flex;gap:9px;align-items:center}.pill,.btn,.select{border:1px solid var(--line);background:#111a30;color:var(--text);padding:10px 14px;border-radius:12px}.btn.primary{background:linear-gradient(120deg,#6d8cff,#9a75ed);border:0;font-weight:750}.hero{padding:34px 0 28px;max-width:790px}.eyebrow{color:var(--cyan);font-weight:750;letter-spacing:1.5px;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.05;letter-spacing:-2px;margin:12px 0}.gradient{background:linear-gradient(90deg,#9db5ff,#bfa6ff,#77e9f0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;max-width:660px}.searchbox{display:flex;gap:10px;margin:25px 0 14px;max-width:760px}.searchbox input{flex:1;min-width:0;padding:16px 18px;border-radius:15px;border:1px solid #40527b;background:#111a30;color:var(--text);outline:none}.searchbox input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #7c9cff22}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#111a30;color:#c6d2ec;padding:7px 12px;border-radius:99px;font-size:13px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:34px 0 16px}.section-head h2{margin:0;font-size:22px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#17213a,#10182b);border-radius:18px;padding:18px;box-shadow:var(--shadow);transition:.2s}.career-card{cursor:pointer;min-height:180px}.career-card:hover{transform:translateY(-3px);border-color:#718cf0}.card-top{display:flex;justify-content:space-between;align-items:center}.emoji{width:46px;height:46px;border-radius:14px;background:#263657;display:grid;place-items:center;font-size:24px}.category{font-size:12px;color:var(--cyan)}.card h3{margin:13px 0 5px;font-size:18px}.card p{color:var(--muted);margin:0;font-size:13px}.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:15px;color:#c5d2ef;font-size:12px}.text-btn{border:0;background:transparent;color:#a9bdff;font-weight:700;padding:4px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button.active{background:#344777;border-color:#819cff;color:white}.empty{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}.view{display:none}.view.active{display:block}.back{margin:8px 0 18px}.profile-hero{padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#1b2b50,#211d42);display:flex;gap:18px;align-items:center}.profile-hero .emoji{width:66px;height:66px;font-size:34px;flex-shrink:0}.profile-hero h1{margin:0;font-size:clamp(27px,4vw,40px)}.profile-hero p{margin:5px 0 0;color:var(--muted)}.profile-layout{display:grid;grid-template-columns:1fr 290px;gap:16px;margin-top:16px}.content-col{display:grid;gap:14px;align-content:start}.side-col{display:grid;gap:14px;align-content:start}.detail h2{font-size:18px;margin:0 0 12px}.detail p{margin:0;color:#d1daed}.detail ul{margin:0;padding-left:20px;color:#d1daed}.detail li{margin:7px 0}.path-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.path-tabs button{border:1px solid var(--line);background:#0e172a;color:var(--muted);padding:8px 12px;border-radius:10px}.path-tabs button.active{background:#304574;color:white;border-color:#718cf0}.steps{display:grid;gap:10px}.step{display:grid;grid-template-columns:32px 1fr;gap:10px}.num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#334b7d;color:white;font-weight:800;font-size:13px}.step strong{display:block}.step p{color:var(--muted);margin:3px 0 0;font-size:14px}.link-list a{display:block;color:#a9bdff;margin:7px 0;overflow-wrap:anywhere}.small{font-size:12px;color:var(--muted)}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.compare-bar{position:sticky;bottom:12px;margin-top:18px;background:#1a2948;border:1px solid #526b9e;padding:12px 16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:var(--shadow)}.modal{position:fixed;inset:0;background:#050914c9;display:none;place-items:center;padding:18px;z-index:5}.modal.show{display:grid}.modal-box{width:min(680px,100%);max-height:85vh;overflow:auto;background:#121b30;border:1px solid var(--line);border-radius:20px;padding:20px}.modal-box h2{margin-top:0}.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#263b61;border:1px solid #6e89bd;color:white;padding:10px 16px;border-radius:12px;display:none;z-index:8}.footer{border-top:1px solid var(--line);margin-top:45px;padding:22px 0;color:var(--muted);font-size:13px}.notice{border:1px solid #6a5a2c;background:#302914;color:#f6e4a9;padding:12px 14px;border-radius:13px;font-size:13px;margin-top:15px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-layout{grid-template-columns:1fr}.side-col{grid-template-columns:1fr 1fr}}@media(max-width:560px){.wrap{padding:15px}.top{margin-bottom:18px}.hero{padding-top:20px}.hero h1{letter-spacing:-1.2px}.searchbox{flex-direction:column}.searchbox .btn{padding:14px}.grid{grid-template-columns:1fr}.two,.side-col{grid-template-columns:1fr}.profile-hero{align-items:flex-start}.top-actions .label{display:none}.compare-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
-</style>
+</style> 
 
 <style>
 #ckAiFab{position:fixed;right:18px;bottom:18px;z-index:1000;border:0;border-radius:999px;padding:14px 18px;background:linear-gradient(135deg,#7c9cff,#8c6bff);color:#081126;font-weight:800;box-shadow:0 10px 35px #0008;cursor:pointer}
@@ -31,7 +63,16 @@
 .ck-ai-result button{margin-top:7px;border:0;border-radius:8px;padding:7px 10px;background:#7c9cff;color:#081126;font-weight:700}
 @media(max-width:480px){#ckAiFab{right:12px;bottom:12px}#ckAiPanel{right:8px;bottom:70px;width:calc(100vw - 16px);height:70vh}}
 </style>
+<div class="section-head">
+ <div>
+  <div class="eyebrow">DISCOVER</div>
+  <h2>Explore by Category</h2>
+  <p class="muted">Choose your favourite career field.</p>
+ </div>
+ <span class="muted" id="categoryTotal"></span>
+</div>
 
+<div id="categoryDashboard" class="category-dashboard"></div>
 </head>
 <body>
 <div class="wrap">
@@ -76,7 +117,65 @@ en:{saved:"Saved",eyebrow:"YOUR FUTURE, BETTER INFORMED",headline:'Discover a ca
 hi:{saved:"सेव किए गए",eyebrow:"आपका भविष्य, बेहतर जानकारी के साथ",headline:'करियर खोजें।<br><span class="gradient">अपना रास्ता जानें।</span>',intro:"करियर के विकल्प जानें और समझें कि कक्षा 10वीं, 12वीं या ग्रेजुएशन के बाद वहाँ तक कैसे पहुँचा जा सकता है।",search:"करियर खोजें",searchPlaceholder:"करियर, क्षेत्र या पद खोजें...",notice:"करियर की जानकारी शुरुआती मार्गदर्शन है। पात्रता, प्रवेश, फीस और लाइसेंस की नवीनतम जानकारी आधिकारिक स्रोतों से जाँचें।",explore:"खोजें",popular:"करियर के रास्ते देखें",back:"करियर पर वापस जाएँ",savedCareers:"सेव किए गए करियर",footer:"स्पष्ट जानकारी के साथ करियर खोजें। महत्वपूर्ण विवरण आधिकारिक स्रोतों से जाँचें।",overview:"परिचय",work:"काम की जिम्मेदारियाँ",pathways:"शिक्षा के रास्ते",exams:"प्रवेश परीक्षाएँ",courses:"कोर्स और अवधि",skills:"ज़रूरी कौशल",specializations:"विशेषज्ञता के क्षेत्र",workplaces:"काम के अवसर",challenges:"ध्यान देने योग्य बातें",sources:"आधिकारिक संसाधन",after10:"कक्षा 10वीं के बाद",after12:"कक्षा 12वीं के बाद",afterGrad:"ग्रेजुएशन के बाद",save:"करियर सेव करें",unsave:"सेव हटाएँ",compare:"तुलना करें",compareTitle:"करियर की तुलना",category:"श्रेणी",empty:"कोई करियर नहीं मिला। दूसरी खोज करें।",savedEmpty:"अभी कोई करियर सेव नहीं है। करियर खोलकर सेव करें।",searchResults:"करियर",verify:"नवीनतम जानकारी आधिकारिक संस्था से जाँचें।",aiTitle:"AI करियर गाइड",aiText:"AI सहायता अगले चरण में जोड़ी जाएगी। इस संस्करण में पहले से उपलब्ध करियर जानकारी है।"}
 };
 let careers=[],activeCategory="All",query="",currentCareer=null,compareIds=[];
-const $=id=>document.getElementById(id);
+const categoryIcons = {
+ "Technology":"💻",
+ "Healthcare":"🩺",
+ "Aviation":"✈️",
+ "Government":"🏛️",
+ "Education":"📚",
+ "Creative":"🎨",
+ "Engineering":"⚙️",
+ "Defence":"🛡️",
+ "Finance":"📊",
+ "Science":"🔬",
+ "Agriculture":"🌾",
+ "Law":"⚖️"
+};
+
+function renderDashboard(){
+ const groups = [...new Set(careers.map(c=>c.category))];
+
+ $("categoryTotal").textContent =
+ groups.length + " categories";
+
+ $("categoryDashboard").innerHTML =
+ groups.map(category=>{
+   const count = careers.filter(
+     c=>c.category===category
+   ).length;
+
+   const icon = categoryIcons[category] || "🌟";
+
+   return `
+    <button class="category-tile"
+      data-dashboard-cat="${category}">
+      <div class="category-icon">${icon}</div>
+      <h3>${category}</h3>
+      <p>Explore career opportunities</p>
+      <div class="category-count">
+       ${count} available profiles →
+      </div>
+    </button>
+   `;
+ }).join("");
+
+ $("categoryDashboard")
+ .querySelectorAll("[data-dashboard-cat]")
+ .forEach(button=>{
+   button.onclick=()=>{
+     activeCategory=button.dataset.dashboardCat;
+     query="";
+     $("searchInput").value="";
+     renderGrid();
+
+     $("careerGrid").scrollIntoView({
+       behavior:"smooth",
+       block:"start"
+     });
+   };
+ });
+}
+ const $=id=>document.getElementById(id);
 const lang=()=>localStorage.getItem("ck_lang")||"en";
 const t=k=>I18N[lang()][k]||I18N.en[k]||k;
 const saved=()=>JSON.parse(localStorage.getItem("ck_saved")||"[]");
@@ -86,7 +185,7 @@ function show(view){document.querySelectorAll(".view").forEach(v=>v.classList.re
 function categories(){return ["All",...new Set(careers.map(c=>c.category))]}
 function renderFilters(){$("filters").innerHTML=categories().map(c=>`<button class="chip ${activeCategory===c?"active":""}" data-cat="${c}">${c==="All"?(lang()==="hi"?"सभी":"All"):c}</button>`).join("");$("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;renderFilters();renderGrid()})}
 function card(c){let isSaved=saved().includes(c.id);return `<article class="card career-card" data-open="${c.id}"><div class="card-top"><div class="emoji">${c.icon}</div><span class="category">${c.category}</span></div><h3>${c.title}</h3><p>${c.short}</p><div class="card-foot"><span>↗ ${lang()==="hi"?"पूरा प्रोफाइल":"Full profile"}</span><button class="text-btn" data-save="${c.id}" aria-label="Save">${isSaved?"♥":"♡"}</button></div></article>`}
-function renderGrid(){if(!careers.length)return;renderFilters();let filtered=careers.filter(c=>(activeCategory==="All"||c.category===activeCategory)&&(`${c.title} ${c.category} ${c.short} ${c.specializations.join(" ")}`).toLowerCase().includes(query.toLowerCase()));$("careerGrid").innerHTML=filtered.length?filtered.map(card).join():`<div class="empty" style="grid-column:1/-1">${t("empty")}</div>`;$("resultCount").textContent=`${filtered.length} ${t("searchResults")}`;$("careerGrid").querySelectorAll("[data-open]").forEach(el=>el.onclick=e=>{if(e.target.closest("[data-save]"))return;openProfile(el.dataset.open)});$("careerGrid").querySelectorAll("[data-save]").forEach(b=>b.onclick=e=>{e.stopPropagation();toggleSave(b.dataset.save)})}
+function renderGrid()renderFilters();renderDashboard();{if(!careers.length)return;renderFilters();let filtered=careers.filter(c=>(activeCategory==="All"||c.category===activeCategory)&&(`${c.title} ${c.category} ${c.short} ${c.specializations.join(" ")}`).toLowerCase().includes(query.toLowerCase()));$("careerGrid").innerHTML=filtered.length?filtered.map(card).join():`<div class="empty" style="grid-column:1/-1">${t("empty")}</div>`;$("resultCount").textContent=`${filtered.length} ${t("searchResults")}`;$("careerGrid").querySelectorAll("[data-open]").forEach(el=>el.onclick=e=>{if(e.target.closest("[data-save]"))return;openProfile(el.dataset.open)});$("careerGrid").querySelectorAll("[data-save]").forEach(b=>b.onclick=e=>{e.stopPropagation();toggleSave(b.dataset.save)})}
 function toggleSave(id){let s=saved();s=s.includes(id)?s.filter(x=>x!==id):[...s,id];localStorage.setItem("ck_saved",JSON.stringify(s));$("savedCount").textContent=s.length;renderGrid();if(currentCareer)renderProfile(currentCareer);toast(s.includes(id)?"Career saved":"Removed from saved")}
 function section(title,body){return `<section class="card detail"><h2>${title}</h2>${body}</section>`}
 function list(items){return `<ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul>`}
